@@ -91,6 +91,34 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;text-align:center}
 .backup button.pri{background:var(--acc);color:#fff}
 .backup input[type=file]{display:none}
 .today{color:var(--mut);font-size:14px;margin-top:6px}
+.finish{display:block;width:100%;margin:6px 0 4px;padding:16px;border:0;border-radius:14px;background:var(--ss);color:#fff;font:700 17px/1 inherit;font-family:inherit;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 28px}
+.sheet h2{margin:0 0 2px;font-size:24px}
+.sheet .sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.big{background:var(--acc2);border-radius:14px;padding:14px;margin-bottom:12px}
+.big .num{font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
+.big .lab{font-size:13px;color:var(--mut)}
+.big .cmp{font-size:14px;font-weight:600;margin-top:4px}
+.cmp.up{color:var(--ss)}.cmp.down{color:var(--mut)}
+.res{list-style:none;padding:0;margin:0 0 12px}
+.res li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res .st{font-weight:700;white-space:nowrap}
+.st.up{color:var(--ss)}.st.same{color:var(--mut)}.st.down{color:var(--mut)}.st.new{color:var(--acc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stats b{display:block;font-size:20px}
+.stats span{font-size:12px;color:var(--mut)}
+.prot{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.prot h3{margin:0 0 6px;font-size:17px}
+.prot p{margin:4px 0;font-size:14px}
+.prot .bw{display:flex;align-items:center;gap:8px;margin:6px 0}
+.prot .bw input{width:110px;font:16px inherit;font-family:inherit;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:center}
+.prot .foods{color:var(--mut);font-size:13px}
+.prot .fine{color:var(--mut);font-size:12px;margin-top:8px}
+.close{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+
 
 @media (max-width:420px){.rx{font-size:13px;padding:5px 8px}.t h3{font-size:17px}}
 </style></head><body><div class="wrap">
@@ -142,7 +170,7 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;text-align:center}
   <button class="pbtn" type="button" aria-expanded="true"><span class="on">Hide animation</span><span class="off">Show animation</span></button>
   <div class="pics"><div class="gifs"><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/HiP-ABDUCTION-MACHINE.gif" alt="" loading="lazy"></figure></div></div>
   <div class="log" data-ex="legs-hip-abductors" data-amrap="0"><div class="logh"><b>Today</b><span class="last"></span></div><div class="hint"></div><div class="sets"><div class="set"><span class="sl">Set 1</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Set 1 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Set 1 reps"></div><div class="set"><span class="sl">Set 2</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Set 2 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Set 2 reps"></div><div class="set"><span class="sl">Set 3</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Set 3 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Set 3 reps"></div><div class="set"><span class="sl">Set 4</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Set 4 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Set 4 reps"></div></div><input class="nt" placeholder="Note (optional) &mdash; e.g. did good mornings" aria-label="Note"><details class="hist"><summary>History</summary><div class="hl"></div></details></div>
-</article></div><div class="day" id="d-chest" role="tabpanel" hidden><div class="warm"><span class="wi"></span><b>Warm up</b> &middot; 5 min</div><article class="ex">
+</article><button class="finish" type="button" data-fin="legs" data-title="Legs">Finish Legs workout</button></div><div class="day" id="d-chest" role="tabpanel" hidden><div class="warm"><span class="wi"></span><b>Warm up</b> &middot; 5 min</div><article class="ex">
   <div class="row">
     <span class="n">1</span>
     <div class="t"><h3>Dumbbell chest press</h3></div>
@@ -205,7 +233,7 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;text-align:center}
   <button class="pbtn" type="button" aria-expanded="true"><span class="on">Hide animation</span><span class="off">Show animation</span></button>
   <div class="pics"><div class="gifs"><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Chest-Press-Machine.gif" alt="" loading="lazy"></figure></div></div>
   <div class="log" data-ex="chest-chest-press-drop-set" data-amrap="1"><div class="logh"><b>Today</b><span class="last"></span></div><div class="hint"></div><div class="sets"><div class="set"><span class="sl">Drop 1</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 1 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 1 reps"></div><div class="set"><span class="sl">Drop 2</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 2 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 2 reps"></div><div class="set"><span class="sl">Drop 3</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 3 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 3 reps"></div><div class="set"><span class="sl">Drop 4</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 4 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 4 reps"></div></div><input class="nt" placeholder="Note (optional) &mdash; e.g. did good mornings" aria-label="Note"><details class="hist"><summary>History</summary><div class="hl"></div></details></div>
-</article></div><div class="day" id="d-back" role="tabpanel" hidden><div class="warm"><span class="wi"></span><b>Warm up</b> &middot; 5 min</div><article class="ex">
+</article><button class="finish" type="button" data-fin="chest" data-title="Chest">Finish Chest workout</button></div><div class="day" id="d-back" role="tabpanel" hidden><div class="warm"><span class="wi"></span><b>Warm up</b> &middot; 5 min</div><article class="ex">
   <div class="row">
     <span class="n">1</span>
     <div class="t"><h3>Lat pulldown &mdash; wide grip</h3></div>
@@ -268,7 +296,13 @@ footer{color:var(--mut);font-size:12px;margin-top:28px;text-align:center}
   <button class="pbtn" type="button" aria-expanded="true"><span class="on">Hide animation</span><span class="off">Show animation</span></button>
   <div class="pics"><div class="gifs"><figure><img src="https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Curl.gif" alt="" loading="lazy"></figure></div></div>
   <div class="log" data-ex="back-curls-drop-set" data-amrap="1"><div class="logh"><b>Today</b><span class="last"></span></div><div class="hint"></div><div class="sets"><div class="set"><span class="sl">Drop 1</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 1 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 1 reps"></div><div class="set"><span class="sl">Drop 2</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 2 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 2 reps"></div><div class="set"><span class="sl">Drop 3</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 3 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 3 reps"></div><div class="set"><span class="sl">Drop 4</span><input class="w" inputmode="decimal" placeholder="weight (lbs)" aria-label="Drop 4 weight"><span class="x">&times;</span><input class="r" inputmode="numeric" placeholder="reps" aria-label="Drop 4 reps"></div></div><input class="nt" placeholder="Note (optional) &mdash; e.g. did good mornings" aria-label="Note"><details class="hist"><summary>History</summary><div class="hl"></div></details></div>
-</article></div>
+</article><button class="finish" type="button" data-fin="back" data-title="Back">Finish Back workout</button></div>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sumT"><div id="sum"></div>
+<div class="prot"><h3>Protein</h3>
+<div class="bw"><label for="bwin">Your body weight</label><input id="bwin" inputmode="decimal" placeholder="lbs"><span>lbs</span></div>
+<div id="protOut"></div>
+<p class="fine">General guideline for people who lift regularly. If you have kidney problems or a diet your doctor gave you, follow their advice instead.</p></div>
+<button class="close" id="ovClose" type="button">Done</button></div></div>
 <section class="backup"><h4>Your log is saved on this phone</h4>
 <p>Save a backup every few weeks (it downloads a small file). If you ever get a new phone, use Restore to bring it back.</p>
 <div class="btns"><button id="bk" class="pri" type="button">Save backup</button><label class="btn">Restore backup<input type="file" id="rs" accept=".json,application/json"></label></div>
@@ -339,4 +373,49 @@ document.getElementById('rs').addEventListener('change',e=>{
   rd.onload=()=>{try{const data=JSON.parse(rd.result);for(const id in data){LOG[id]=Object.assign(LOG[id]||{},data[id])}save();location.reload()}catch(err){document.getElementById('rsmsg').textContent='That file is not a workout backup.'}};
   rd.readAsText(f);
 });
+/* ---------- finish workout summary ---------- */
+const lbs=n=>Math.round(n).toLocaleString();
+function sessVol(sess){return sess?vol(sess.s):0}
+function dayIds(day){return [...document.querySelectorAll('#d-'+day+' .log')].map(b=>({id:b.dataset.ex,amrap:b.dataset.amrap==='1',name:b.closest('.ex').querySelector('h3').textContent}))}
+function lastDayDate(ids){let best=null;ids.forEach(x=>{const h=LOG[x.id]||{};Object.keys(h).forEach(k=>{if(k<TODAY&&h[k].s&&h[k].s.some(v=>v&&v[0]&&v[1])&&(!best||k>best))best=k})});return best}
+function allTime(){let t=0;for(const id in LOG){if(id.startsWith('_'))continue;for(const d in LOG[id]){t+=vol(LOG[id][d].s||[])}}return t}
+function finish(day,title){
+  const ids=dayIds(day);const prevD=lastDayDate(ids);
+  let todayV=0,prevV=0,better=0,logged=0;const rows=[];
+  ids.forEach(x=>{
+    const h=LOG[x.id]||{},t=h[TODAY],p=prevSession(x.id);
+    const tv=sessVol(t);todayV+=tv;if(prevD&&h[prevD])prevV+=sessVol(h[prevD]);
+    if(!t||!t.s.some(v=>v&&v[0]&&v[1])){rows.push([x.name,'skipped','same']);return}
+    logged++;
+    if(!p){rows.push([x.name,'First time logged','new']);return}
+    const a=x.amrap?reps(t.s):tv,b=x.amrap?reps(p[1].s):vol(p[1].s);
+    if(a>b){better++;rows.push([x.name,'\u2191 Better','up'])}else if(a===b)rows.push([x.name,'= Same','same']);else rows.push([x.name,'\u2193 Less','down']);
+  });
+  LOG._done=LOG._done||{};if(logged){LOG._done[TODAY]=title}save();
+  const wk=Object.keys(LOG._done||{}).filter(d=>{const [y,m,dd]=d.split('-').map(Number);return (dt-new Date(y,m-1,dd))/864e5<7}).length;
+  let cmp='';if(prevD&&prevV){const diff=todayV-prevV;cmp=diff>0?'<div class="cmp up">\u2191 '+lbs(diff)+' lbs more than last '+title+' day ('+nice(prevD)+')</div>':(diff<0?'<div class="cmp down">'+lbs(-diff)+' lbs less than last '+title+' day ('+nice(prevD)+') \u2014 that\u2019s okay, consistency wins</div>':'<div class="cmp">Same as last '+title+' day</div>')}
+  const head=!logged?'Nothing logged yet':(better>0?'You beat last time on '+better+' exercise'+(better>1?'s':'')+'!':(prevD?'Workout done \u2014 keep showing up!':'First '+title+' day logged!'));
+  const at=allTime();const cars=at/4000;
+  document.getElementById('sum').innerHTML='<h2 id="sumT">'+head+'</h2><p class="sub">'+title+' &middot; '+nice(TODAY)+'</p>'+
+    '<div class="big"><div class="lab">Total weight moved today</div><div class="num">'+lbs(todayV)+' lbs</div>'+cmp+'</div>'+
+    '<ul class="res">'+rows.map(r=>'<li><span>'+r[0]+'</span><span class="st '+r[2]+'">'+r[1]+'</span></li>').join('')+'</ul>'+
+    '<div class="stats"><div><b>'+wk+'</b><span>workouts in the last 7 days</span></div><div><b>'+lbs(at)+'</b><span>lbs moved all-time'+(cars>=1?' (~'+(cars>=10?Math.round(cars):cars.toFixed(1))+' cars)':'')+'</span></div></div>';
+  renderProtein();
+  const ov=document.getElementById('ov');ov.hidden=false;document.body.style.overflow='hidden';
+}
+function renderProtein(){
+  let bw=0;try{bw=parseFloat(localStorage.getItem('wp-bw'))||0}catch(e){}
+  const inp=document.getElementById('bwin');if(bw&&!inp.value)inp.value=bw;
+  const out=document.getElementById('protOut');
+  if(!bw){out.innerHTML='<p>Enter your body weight to see your protein target.</p>';return}
+  const lo=Math.round(bw*0.65/5)*5,hi=Math.round(bw*0.9/5)*5;
+  out.innerHTML='<p><b>Today:</b> about <b>'+lo+'&ndash;'+hi+' g</b> of protein, spread across your meals.</p>'+
+    '<p><b>Next meal:</b> aim for <b>30&ndash;40 g</b>.</p>'+
+    '<p class="foods">That\u2019s about: 4 oz chicken or fish (~30 g) &middot; 1 cup Greek yogurt (~20 g) &middot; a protein shake (~25&ndash;30 g) &middot; 3 eggs (~18 g) &middot; 1 cup cottage cheese (~25 g)</p>';
+}
+document.getElementById('bwin').addEventListener('input',e=>{const v=parseFloat(e.target.value);try{if(v>50&&v<700)localStorage.setItem('wp-bw',v)}catch(err){}renderProtein()});
+document.querySelectorAll('.finish').forEach(b=>b.addEventListener('click',()=>finish(b.dataset.fin,b.dataset.title)));
+function closeOv(){document.getElementById('ov').hidden=true;document.body.style.overflow=''}
+document.getElementById('ovClose').addEventListener('click',closeOv);
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 </script></body></html>
